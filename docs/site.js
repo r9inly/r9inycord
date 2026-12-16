@@ -3,7 +3,7 @@
 // To add a Discord server to the Community menu, put its invite link here.
 const DISCORD = "";
 
-const REPO = "https://github.com/darkwinterr/r9inycord-2";
+const REPO = "https://github.com/r9inly/r9inycord-2";
 const DL = REPO + "/releases/latest/download/";
 const WIN = DL + "R9inycord2.Installer.exe", MAC = DL + "R9inycord2.Installer.Mac.zip";
 const ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
@@ -59,7 +59,7 @@ window.R9 = {
  REPO, WIN, MAC, isMac, svg,
  esc: s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
  date: d => new Date(d).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }),
- releases: () => rel || (rel = fetch("https://api.github.com/repos/darkwinterr/r9inycord-2/releases?per_page=30").then(r => r.ok ? r.json() : []).catch(() => [])),
+ releases: () => rel || (rel = fetch("https://api.github.com/repos/r9inly/r9inycord-2/releases?per_page=30").then(r => r.ok ? r.json() : []).catch(() => [])),
  bullets: body => String(body || "").split(/\r?\n/).map(l => l.trim()).filter(l => /^[-*] /.test(l)).map(l => l.slice(2).replace(/\*\*/g, ""))
 };
 }

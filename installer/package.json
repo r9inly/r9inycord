@@ -5,7 +5,7 @@
   "description": "Installs R9inycord into the Discord desktop app.",
   "main": "main.js",
   "license": "GPL-3.0-or-later",
-  "author": "darkwinterr",
+  "author": "r9inly",
   "private": true,
   "scripts": {
     "start": "electron .",

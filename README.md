@@ -4,17 +4,17 @@
 
 **My remake of [Vencord](https://github.com/Vendicated/Vencord): a Discord client mod with its own theme and layout.**
 
-[Download the latest release](https://github.com/darkwinterr/r9inycord/releases/latest)
+[Download the latest release](https://github.com/r9inly/r9inycord/releases/latest)
 
 </div>
 
 > [!IMPORTANT]
-> **R9inycord 2 is here.** We're releasing [R9inycord 2](https://github.com/darkwinterr/r9inycord-2) so it's easier for us to push updates, including Discord Phoenix support soon.
-> This original R9inycord won't get many updates anymore. Download R9inycord 2 from the [website](https://darkwinterr.github.io/r9inycord/).
+> **R9inycord 2 is here.** We're releasing [R9inycord 2](https://github.com/r9inly/r9inycord-2) so it's easier for us to push updates, including Discord Phoenix support soon.
+> This original R9inycord won't get many updates anymore. Download R9inycord 2 from the [website](https://r9inly.github.io/r9inycord/).
 
 ## Install
 
-1. Open the [latest release](https://github.com/darkwinterr/r9inycord/releases/latest).
+1. Open the [latest release](https://github.com/r9inly/r9inycord/releases/latest).
 2. Download **R9inycord.Installer.exe** on Windows, or **R9inycord.Installer.Mac.zip** on Mac.
 3. Run the installer and pick your Discord install.
 4. Restart Discord.

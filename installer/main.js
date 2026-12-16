@@ -74,9 +74,9 @@ const api = {
     });
     return { path: r.canceled ? null : r.filePaths[0] };
   },
-  license: () => { shell.openExternal("https://github.com/darkwinterr/r9inycord/blob/main/LICENSE"); return { ok: true }; },
+  license: () => { shell.openExternal("https://github.com/r9inly/r9inycord/blob/main/LICENSE"); return { ok: true }; },
   openurl: (b) => {
-    const urls = { issues: "https://github.com/darkwinterr/r9inycord/issues", releases: "https://github.com/darkwinterr/r9inycord/releases" };
+    const urls = { issues: "https://github.com/r9inly/r9inycord/issues", releases: "https://github.com/r9inly/r9inycord/releases" };
     const u = urls[b && b.url];
     if (!u) return { ok: false, error: "Unknown link." };
     shell.openExternal(u); return { ok: true };
