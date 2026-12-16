@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R9inycord</title>
-<meta name="claude:search" content="Download page for R9inycord, a Discord client mod built on Vencord with its own dark chrome theme, plugins and automatic updates. Visitors download the Windows or Mac installer, read the install steps, see what is new in the latest version and read answers to common questions. Dark, glossy product landing page with a mock Discord window, similar to client-mod sites like Vencord or Equicord.">
-<meta name="description" content="R9inycord is a Discord mod with its own look, more than 150 plugins and updates that install themselves. Free for Windows and Mac.">
-<meta name="theme-color" content="#08080a">
-<meta property="og:title" content="R9inycord">
-<meta property="og:description" content="A Discord mod with its own look, more than 150 plugins and updates that install themselves.">
+<title>R9inycord 2</title>
+<meta name="claude:search" content="Download page for R9inycord 2, a Discord client mod with its own dark purple theme, plugins and automatic updates. Visitors download the Windows or Mac installer, read the install steps, see what is new in the latest version and read answers to common questions. Dark, glossy product landing page with a mock Discord window, similar to client-mod sites like Vencord or Equicord.">
+<meta name="description" content="R9inycord 2 is a Discord mod with its own look, more than 350 plugins and updates that install themselves. Free for Windows and Mac.">
+<meta name="theme-color" content="#886bbf">
+<meta property="og:title" content="R9inycord 2">
+<meta property="og:description" content="A Discord mod with its own look, more than 350 plugins and updates that install themselves.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,11 +18,11 @@
 <style>
 /* hero */
 .hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,80px);padding-bottom:0;background:
- radial-gradient(900px 520px at 78% 8%,rgba(255,255,255,.10),transparent 62%),
- radial-gradient(700px 480px at 8% 30%,rgba(255,255,255,.07),transparent 60%),var(--bg)}
+ radial-gradient(900px 520px at 78% 8%,rgba(136,107,191,.24),transparent 62%),
+ radial-gradient(700px 480px at 8% 30%,rgba(195,160,235,.10),transparent 60%),var(--bg)}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,56px);justify-items:center;text-align:center}
-.logo-big{width:clamp(96px,12vw,132px);height:auto;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px -12px rgba(0,0,0,.9),0 0 80px rgba(255,255,255,.12)}
+.logo-big{width:clamp(96px,12vw,132px);height:auto;border-radius:24%;box-shadow:0 24px 60px -12px rgba(0,0,0,.9),0 0 90px rgba(136,107,191,.45)}
 .word{font:italic 800 clamp(52px,9vw,104px)/0.95 Archivo,sans-serif;letter-spacing:-.035em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .06em;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
 .lead{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:600px;margin:18px auto 0}
 .lead b{color:var(--ink);font-weight:600}
@@ -30,16 +30,19 @@
 .meta{margin-top:16px;font-size:14px;color:var(--dim)}
 .meta a{color:var(--mute)}
 
+.pill{display:inline-flex;align-items:center;gap:10px;margin:0 auto 22px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid rgba(195,160,235,.35);background:rgba(136,107,191,.14);color:var(--ink);font-size:14px;text-decoration:none}
+.pill b{padding:2px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:12.5px}
+.pill:hover{background:rgba(136,107,191,.24)}
 /* mock discord window */
 .shot{width:100%;max-width:1120px;position:relative;z-index:1;margin-bottom:-2px}
-.win{border-radius:16px 16px 0 0;border:1px solid #2c2c2c;border-bottom:0;background:#0d0d0d;box-shadow:0 -30px 120px -30px rgba(255,255,255,.16),0 0 0 6px rgba(255,255,255,.025);overflow:hidden;text-align:left;font-size:14px}
+.win{border-radius:16px 16px 0 0;border:1px solid #2c2c2c;border-bottom:0;background:#0d0d0d;box-shadow:0 -30px 120px -30px rgba(136,107,191,.4),0 0 0 6px rgba(136,107,191,.06);overflow:hidden;text-align:left;font-size:14px}
 .bar{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#111;border-bottom:1px solid #1f1f1f}
 .bar i{width:11px;height:11px;border-radius:50%;background:#2e2e2e}
 .bar span{margin:0 auto;font-size:12px;color:var(--dim);font-weight:500}
 .app{display:grid;grid-template-columns:72px 210px minmax(0,1fr);height:clamp(380px,44vw,520px)}
 .rail{background:#080808;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0}
 .rail b{width:46px;height:46px;border-radius:50%;background:#1c1c1c;display:block}
-.rail b:nth-child(1){border-radius:14px;background:#fff}
+.rail b:nth-child(1){border-radius:14px;background:var(--accent)}
 .rail b:nth-child(3){background:linear-gradient(135deg,#3a3a3a,#1c1c1c)}
 .rail hr{width:28px;border:0;border-top:2px solid #1e1e1e;margin:2px 0}
 .side{background:#0f0f0f;padding:18px 12px;border-right:1px solid #1a1a1a}
@@ -49,29 +52,29 @@
 .side .gap{height:16px}
 .main{padding:22px 24px;overflow:hidden;position:relative;background:#0c0c0c}
 .top{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #232323;border-radius:12px;background:#121212}
-.top img{width:40px;height:40px;border-radius:50%}
+.top img{width:40px;height:40px;border-radius:10px}
 .top h4{margin:0;font:700 18px Inter,sans-serif}
 .top small{color:var(--dim);font-size:12.5px}
 .top .v{margin-left:auto;font-size:12px;color:var(--mute);background:#1d1d1d;padding:4px 9px;border-radius:7px;font-weight:600}
 .chips{display:flex;gap:8px;margin:16px 0 14px}
 .chips span{padding:6px 14px;border-radius:8px;background:#1a1a1a;color:var(--mute);font-weight:500;font-size:13px}
-.chips span.on{background:#fff;color:#000}
+.chips span.on{background:var(--accent);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pc{padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
 .pc b{font-weight:600;font-size:14px}
 .pc span{grid-column:1;color:var(--dim);font-size:12.5px;line-height:1.4}
 .tg{grid-row:1/3;grid-column:2;width:38px;height:22px;border-radius:11px;background:#2b2b2b;position:relative;align-self:start}
 .tg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#8a8a8a;transition:.2s}
-.tg.on{background:#fff}.tg.on::after{left:19px;background:#000}
+.tg.on{background:var(--accent)}.tg.on::after{left:19px;background:#fff}
 .toast{position:absolute;right:18px;bottom:18px;width:min(300px,60%);background:#121212;border:1px solid #2a2a2a;border-radius:12px;padding:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.9)}
 .toast .h{display:flex;gap:10px;align-items:center}
-.toast img{width:34px;height:34px;border-radius:50%}
+.toast img{width:34px;height:34px;border-radius:9px}
 .toast small{display:block;color:var(--dim);font-size:11.5px}
 .toast strong{font-size:14.5px}
 .toast p{color:var(--mute);font-size:12.5px;margin:10px 0 12px;line-height:1.45}
 .toast .row{display:flex;gap:8px;justify-content:flex-end}
 .toast .row span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;background:#262626}
-.toast .row span.b{background:#fff;color:#000}
+.toast .row span.b{background:var(--accent);color:#fff}
 @media(max-width:860px){.app{grid-template-columns:60px minmax(0,1fr)}.side{display:none}.rail b{width:38px;height:38px}}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.pc:nth-child(n+4){display:none}.toast{display:none}.main{padding:14px}.top .v{display:none}.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
 
@@ -84,13 +87,13 @@
 .f.wide{grid-column:span 8}
 .f h3{font-size:22px;font-weight:700;margin:18px 0 8px}
 .f p{color:var(--mute)}
-.f .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#1a1a1a;border:1px solid #303030;color:#fff}
+.f .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#1a1a1a;border:1px solid #303030;color:var(--accent-soft)}
 .f .ic svg{width:24px;height:24px}
 .big{font:800 clamp(56px,7vw,84px)/1 Archivo,sans-serif;letter-spacing:-.04em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:6px}
 .f.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:9px;background:#1a1a1a;border:1px solid #262626;color:#d4d4d4}
-.tags span.on{border-color:#5a5a5a;background:#222;color:#fff}
+.tags span.on{border-color:var(--accent);background:rgba(136,107,191,.16);color:#fff}
 .f.q{grid-column:span 3}
 @media(max-width:980px){.f,.f.wide,.f.q{grid-column:span 6}.f.wide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.f,.f.wide,.f.q{grid-column:span 12}}
@@ -103,7 +106,7 @@
 .tabs button[aria-selected=true]{background:#262626;color:var(--ink)}
 ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px;border-radius:16px;background:#121212;border:1px solid var(--line)}
-ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 18px Archivo,sans-serif;background:#fff;color:#000}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 18px Archivo,sans-serif;background:var(--accent);color:#fff}
 ol.steps b{display:block;font-size:16.5px;margin-bottom:2px}
 ol.steps span{color:var(--mute);font-size:15px}
 .note{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed #2c2c2c;color:var(--mute);font-size:14.5px}
@@ -116,8 +119,8 @@ ol.steps span{color:var(--mute);font-size:15px}
 .rel .vh strong{font:800 34px Archivo,sans-serif;letter-spacing:-.03em}
 .rel .vh span{color:var(--dim);font-size:14px}
 .rel ul{margin:0;padding-left:20px;color:#d6d6d6;display:grid;gap:8px}
-.rel ul li::marker{color:#fff}
-.rel a{display:inline-block;margin-top:18px;color:#fff;font-weight:600;text-decoration:none}
+.rel ul li::marker{color:var(--accent-soft)}
+.rel a{display:inline-block;margin-top:18px;color:var(--accent-soft);font-weight:600;text-decoration:none}
 
 /* faq */
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -141,15 +144,16 @@ details p{color:var(--mute);padding-bottom:18px}
 <header class="band hero" id="top">
  <div class="wrap">
   <div>
-   <img class="logo-big" src="logo.png" alt="R9inycord logo" width="132" height="132" style="margin:0 auto 26px">
-   <h1 class="word">R9inycord</h1>
-   <p class="lead">Discord with <b>its own look</b>, <b>more than 150 plugins</b> and <b>updates that install themselves</b>. Free for Windows and Mac.</p>
+   <img class="logo-big" src="logo.png" alt="R9inycord 2 logo" width="132" height="132" style="margin:0 auto 26px">
+   <a class="pill" href="news.html"><b>New</b> R9inycord 2 is here, with faster updates and Discord Phoenix support coming soon →</a>
+   <h1 class="word">R9inycord 2</h1>
+   <p class="lead">Discord with <b>its own look</b>, <b>more than 350 plugins</b> and <b>updates that install themselves</b>. Free for Windows and Mac.</p>
    <div class="cta">
-    <a class="btn main" id="dl-main" href="https://github.com/darkwinterr/r9inycord/releases/latest/download/R9inycord.Installer.exe">
+    <a class="btn main" id="dl-main" href="https://github.com/darkwinterr/r9inycord-2/releases/latest/download/R9inycord2.Installer.exe">
      <svg id="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z"/></svg>
      <span id="dl-txt">Download for Windows</span>
     </a>
-    <a class="btn alt" id="dl-other" href="https://github.com/darkwinterr/r9inycord/releases/latest/download/R9inycord.Installer.Mac.zip">Download for Mac</a>
+    <a class="btn alt" id="dl-other" href="https://github.com/darkwinterr/r9inycord-2/releases/latest/download/R9inycord2.Installer.Mac.zip">Download for Mac</a>
    </div>
    <p class="meta"><span id="ver">Latest version</span> · <a href="#install">How to install</a></p>
   </div>
@@ -160,8 +164,8 @@ details p{color:var(--mute);padding-bottom:18px}
     <div class="app">
      <div class="rail"><b></b><hr><b></b><b></b><b></b><b></b><b></b></div>
      <div class="side">
-      <h6>R9inycord Settings</h6>
-      <p>R9inycord</p><p class="on">Plugins</p><p>Themes &amp; CSS</p><p>Backup</p>
+      <h6>R9inycord 2</h6>
+      <p>R9inycord 2</p><p class="on">Plugins</p><p>Themes</p><p>Updater</p><p>Backup &amp; Restore</p>
       <div class="gap"></div>
       <h6>User Settings</h6>
       <p>My Account</p><p>Profiles</p><p>Appearance</p>
@@ -171,7 +175,7 @@ details p{color:var(--mute);padding-bottom:18px}
       <div class="chips"><span class="on">All</span><span>On</span><span>Off</span></div>
       <div class="grid" id="mock-grid"></div>
       <div class="toast">
-       <div class="h"><img src="logo.png" alt=""><div><small>Update available</small><strong>Update R9inycord?</strong></div></div>
+       <div class="h"><img src="logo.png" alt=""><div><small>Update available</small><strong>Update R9inycord 2?</strong></div></div>
        <p>A new version is ready. It only takes a few seconds, then you restart Discord.</p>
        <div class="row"><span>Later</span><span class="b">Update now</span></div>
       </div>
@@ -186,11 +190,11 @@ details p{color:var(--mute);padding-bottom:18px}
  <div class="wrap">
   <div class="sec-h">
    <h2>Everything Discord is missing</h2>
-   <p>R9inycord is built on Vencord, with its own theme, settings and installer on top.</p>
+   <p>R9inycord 2 comes with its own theme, settings, plugins and installer.</p>
   </div>
   <div class="feats">
    <div class="f wide">
-    <div><span class="big">150+</span><h3 style="margin-top:4px">Plugins, ready to switch on</h3><p>Message logging, silent typing, better folders, free emoji and stickers, and lots more. Each one is a single switch.</p></div>
+    <div><span class="big">350+</span><h3 style="margin-top:4px">Plugins, ready to switch on</h3><p>Message logging, silent typing, better folders, free emoji and stickers, and lots more. Each one is a single switch.</p></div>
     <div class="tags" id="tags"></div>
    </div>
    <div class="f">
@@ -200,8 +204,8 @@ details p{color:var(--mute);padding-bottom:18px}
    </div>
    <div class="f q">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
-    <h3>Checked downloads</h3>
-    <p>Every update file is checked against its SHA-256 fingerprint before it's used. A file that doesn't match is thrown away.</p>
+    <h3>Ready for Discord Phoenix</h3>
+    <p>R9inycord 2 is built so we can ship updates fast, including support for Discord's new Phoenix app soon.</p>
    </div>
    <div class="f q">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.7C22 5.5 17.5 2 12 2z"/></svg></div>
@@ -226,9 +230,9 @@ details p{color:var(--mute);padding-bottom:18px}
  <div class="wrap inst">
   <div class="sec-h" style="margin:0">
    <h2>Install in a minute</h2>
-   <p>You only do this once. After that, R9inycord keeps itself up to date.</p>
+   <p>You only do this once. After that, R9inycord 2 keeps itself up to date.</p>
    <div class="cta" style="justify-content:flex-start">
-    <a class="btn main" id="dl-2" href="https://github.com/darkwinterr/r9inycord/releases/latest/download/R9inycord.Installer.exe">Download for Windows</a>
+    <a class="btn main" id="dl-2" href="https://github.com/darkwinterr/r9inycord-2/releases/latest/download/R9inycord2.Installer.exe">Download for Windows</a>
    </div>
   </div>
   <div>
@@ -238,19 +242,19 @@ details p{color:var(--mute);padding-bottom:18px}
    </div>
    <div class="pane" id="p-win" role="tabpanel">
     <ol class="steps">
-     <li><div><b>Download the installer</b><span>Get R9inycord.Installer.exe with the button.</span></div></li>
+     <li><div><b>Download the installer</b><span>Get R9inycord2.Installer.exe with the button.</span></div></li>
      <li><div><b>Run it</b><span>If Windows shows "Windows protected your PC", click More info, then Run anyway.</span></div></li>
      <li><div><b>Pick your Discord and click Install</b><span>Then fully quit Discord from the tray icon and open it again.</span></div></li>
     </ol>
    </div>
    <div class="pane" id="p-mac" role="tabpanel" hidden>
     <ol class="steps">
-     <li><div><b>Download and unzip</b><span>Get R9inycord.Installer.Mac.zip and double-click it to unzip.</span></div></li>
+     <li><div><b>Download and unzip</b><span>Get R9inycord2.Installer.Mac.zip and double-click it to unzip.</span></div></li>
      <li><div><b>Open the installer</b><span>If macOS says it can't be opened, right-click the app and choose Open, then Open again.</span></div></li>
      <li><div><b>Pick your Discord and click Install</b><span>Then quit Discord with Cmd+Q and open it again.</span></div></li>
     </ol>
    </div>
-   <p class="note">Only download R9inycord from this page. Copies from anywhere else could be changed.</p>
+   <p class="note">Only download R9inycord 2 from this page. Copies from anywhere else could be changed.</p>
   </div>
  </div>
 </section>
@@ -259,7 +263,7 @@ details p{color:var(--mute);padding-bottom:18px}
  <div class="wrap log">
   <div class="sec-h" style="margin:0">
    <h2>What's new</h2>
-   <p>The latest release. If you already have R9inycord, it will offer this update by itself.</p>
+   <p>The latest release. If you already have R9inycord 2, it will offer this update by itself.</p>
   </div>
   <div class="rel">
    <div class="vh"><strong id="rel-v">1.0.29</strong><span id="rel-d"></span></div>
@@ -267,7 +271,7 @@ details p{color:var(--mute);padding-bottom:18px}
     <li>Update pop-ups and the welcome back message are now a flat card in the bottom-right corner.</li>
     <li>Plugins page in a two-column grid of flat cards, with simpler headings and filters.</li>
    </ul>
-   <a href="https://github.com/darkwinterr/r9inycord/releases">All releases →</a>
+   <a href="https://github.com/darkwinterr/r9inycord-2/releases">All releases →</a>
   </div>
  </div>
 </section>
@@ -283,7 +287,7 @@ details p{color:var(--mute);padding-bottom:18px}
  <div class="wrap">
   <h2>Ready to try it?</h2>
   <p>Free, and it takes about a minute.</p>
-  <div class="cta"><a class="btn main" id="dl-3" href="https://github.com/darkwinterr/r9inycord/releases/latest/download/R9inycord.Installer.exe">Download for Windows</a></div>
+  <div class="cta"><a class="btn main" id="dl-3" href="https://github.com/darkwinterr/r9inycord-2/releases/latest/download/R9inycord2.Installer.exe">Download for Windows</a></div>
  </div>
 </section>
 
@@ -291,8 +295,8 @@ details p{color:var(--mute);padding-bottom:18px}
 <script src="site.js"></script>
 <script>
 {
-const R = "https://github.com/darkwinterr/r9inycord/releases/latest/download/";
-const WIN = R + "R9inycord.Installer.exe", MAC = R + "R9inycord.Installer.Mac.zip";
+const R = "https://github.com/darkwinterr/r9inycord-2/releases/latest/download/";
+const WIN = R + "R9inycord2.Installer.exe", MAC = R + "R9inycord2.Installer.Mac.zip";
 const icWin = '<path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z"/>';
 const icMac = '<path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.4c.7-.8 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/>';
 
@@ -329,17 +333,17 @@ const tags = ["MessageLogger","SilentTyping","FakeNitro","BetterFolders","ShowHi
 $("tags").innerHTML = tags.map((t,i) => '<span'+(i%3===0?' class="on"':'')+'>'+t+'</span>').join("");
 
 const faq = [
- ["Is it free?","Yes. R9inycord is free and its source code is public."],
+ ["Is it free?","Yes. R9inycord 2 is free and its source code is public."],
  ["Can I get banned for using it?","Client mods are against Discord's Terms of Service, so there is always some risk. Nobody can promise it's safe, so use it at your own risk."],
- ["What if a Discord update breaks something?","When a fix is ready, it goes out as a normal R9inycord update, and the pop-up offers it to you the next time Discord starts."],
- ["How do updates work?","R9inycord checks for a new version when Discord starts. It shows a small pop-up, downloads the files, checks each one's fingerprint, and asks you to restart."],
+ ["What if a Discord update breaks something?","When a fix is ready, it goes out as a normal R9inycord 2 update, and the pop-up offers it to you the next time Discord starts."],
+ ["How do updates work?","R9inycord 2 checks for a new version when Discord starts. It shows a small pop-up, downloads the files, checks each one's fingerprint, and asks you to restart."],
  ["How do I remove it?","Run the installer again, pick your Discord and click Uninstall. Discord goes back to normal."],
- ["Is it the same as Vencord?","It's built on Vencord's code, with its own theme, settings layout, update pop-ups and installer. It isn't made by the Vencord team."]
+ ["What happened to the original R9inycord?","The original R9inycord won't get many updates anymore. R9inycord 2 makes it easier for us to push updates, including Discord Phoenix support soon, so new features and fixes go here. Install R9inycord 2 with the button above."],
 ];
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("faq-list").innerHTML = faq.map(([q,a]) => '<details><summary>'+q+'</summary><p>'+a+'</p></details>').join("");
 
-fetch("https://api.github.com/repos/darkwinterr/r9inycord/releases/latest").then(r => r.ok ? r.json() : null).then(j => {
+fetch("https://api.github.com/repos/darkwinterr/r9inycord-2/releases/latest").then(r => r.ok ? r.json() : null).then(j => {
  if (!j) return;
  const v = String(j.tag_name || "").replace(/^v/, "");
  const d = j.published_at ? new Date(j.published_at).toLocaleDateString(undefined, {month:"long", day:"numeric", year:"numeric"}) : "";

@@ -3,9 +3,9 @@
 // To add a Discord server to the Community menu, put its invite link here.
 const DISCORD = "";
 
-const REPO = "https://github.com/darkwinterr/r9inycord";
+const REPO = "https://github.com/darkwinterr/r9inycord-2";
 const DL = REPO + "/releases/latest/download/";
-const WIN = DL + "R9inycord.Installer.exe", MAC = DL + "R9inycord.Installer.Mac.zip";
+const WIN = DL + "R9inycord2.Installer.exe", MAC = DL + "R9inycord2.Installer.Mac.zip";
 const ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
 const isMac = /mac/i.test(plat) || (/Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua));
 
@@ -26,16 +26,16 @@ const item = (href, k, t, s, ext) => '<a href="' + href + '"' + (ext ? ' target=
 const dd = (name, items) => '<div class="dd"><button type="button" aria-expanded="false">' + name + svg("down", 2.4) + '</button><div class="panel">' + items.join("") + '</div></div>';
 
 const community = [item(REPO, "gh", "GitHub", "Source code, releases and issues", 1)];
-if (DISCORD) community.unshift(item(DISCORD, "chat", "Discord", "Join the R9inycord server", 1));
+if (DISCORD) community.unshift(item(DISCORD, "chat", "Discord", "Join the R9inycord 2 server", 1));
 
 const page = document.body.dataset.page || "";
 const top = (href, t, p) => '<a href="' + href + '"' + (page === p ? ' class="on" aria-current="page"' : '') + '>' + t + '</a>';
 
 const nav = document.createElement("header");
 nav.id = "nav";
-nav.innerHTML = '<div class="wrap"><a class="brand" href="./"><img src="logo.png" alt=""><span>R9inycord</span></a><div class="menu">' +
- dd("Discover", [item("plugins.html", "plug", "Plugins", "Every plugin in R9inycord"), item("docs.html#css", "css", "Themes &amp; CSS", "Make Discord look how you want"), item("./#new", "star", "What's new", "Changes in the latest version")]) +
- dd("Resources", [item("./#install", "dl", "Download", "Get the R9inycord installer"), item("docs.html", "book", "Documentation", "Learn how to use R9inycord"), item(REPO, "code", "Source code", "View the R9inycord repository", 1)]) +
+nav.innerHTML = '<div class="wrap"><a class="brand" href="./"><img src="logo.png" alt=""><span>R9inycord 2</span></a><div class="menu">' +
+ dd("Discover", [item("plugins.html", "plug", "Plugins", "Every plugin in R9inycord 2"), item("docs.html#css", "css", "Themes &amp; CSS", "Make Discord look how you want"), item("./#new", "star", "What's new", "Changes in the latest version")]) +
+ dd("Resources", [item("./#install", "dl", "Download", "Get the R9inycord 2 installer"), item("docs.html", "book", "Documentation", "Learn how to use R9inycord 2"), item(REPO, "code", "Source code", "View the R9inycord 2 repository", 1)]) +
  dd("Community", community) +
  top("news.html", "News", "news") + top("team.html", "Team", "team") + top("docs.html", "Docs", "docs") +
  '</div><a class="btn main sm navdl" href="./#install">' + svg("dl", 2.2) + 'Download</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false">' + svg("menu") + '</button></div>';
@@ -51,7 +51,7 @@ burger.addEventListener("click", () => { const o = nav.classList.toggle("mopen")
 nav.querySelectorAll(".panel a, .menu>a").forEach(a => a.addEventListener("click", () => { closeAll(); nav.classList.remove("mopen"); }));
 
 const foot = document.createElement("footer");
-foot.innerHTML = '<div class="wrap"><span>R9inycord is built on <a href="https://github.com/Vendicated/Vencord">Vencord</a> and licensed under GPL-3.0. Not affiliated with Discord or the Vencord team.</span><nav><a href="plugins.html">Plugins</a><a href="news.html">News</a><a href="team.html">Team</a><a href="docs.html">Docs</a><a href="' + REPO + '">Source code</a></nav></div>';
+foot.innerHTML = '<div class="wrap"><span>R9inycord 2 is open source under GPL-3.0. Not affiliated with Discord.</span><nav><a href="plugins.html">Plugins</a><a href="news.html">News</a><a href="team.html">Team</a><a href="docs.html">Docs</a><a href="' + REPO + '">Source code</a></nav></div>';
 document.body.append(foot);
 
 let rel = null;
@@ -59,7 +59,7 @@ window.R9 = {
  REPO, WIN, MAC, isMac, svg,
  esc: s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
  date: d => new Date(d).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }),
- releases: () => rel || (rel = fetch("https://api.github.com/repos/darkwinterr/r9inycord/releases?per_page=30").then(r => r.ok ? r.json() : []).catch(() => [])),
+ releases: () => rel || (rel = fetch("https://api.github.com/repos/darkwinterr/r9inycord-2/releases?per_page=30").then(r => r.ok ? r.json() : []).catch(() => [])),
  bullets: body => String(body || "").split(/\r?\n/).map(l => l.trim()).filter(l => /^[-*] /.test(l)).map(l => l.slice(2).replace(/\*\*/g, ""))
 };
 }

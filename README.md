@@ -8,6 +8,10 @@
 
 </div>
 
+> [!IMPORTANT]
+> **R9inycord 2 is here.** We're releasing [R9inycord 2](https://github.com/darkwinterr/r9inycord-2) so it's easier for us to push updates, including Discord Phoenix support soon.
+> This original R9inycord won't get many updates anymore. Download R9inycord 2 from the [website](https://darkwinterr.github.io/r9inycord/).
+
 ## Install
 
 1. Open the [latest release](https://github.com/darkwinterr/r9inycord/releases/latest).
