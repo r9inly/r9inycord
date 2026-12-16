@@ -34,7 +34,7 @@ const top = (href, t, p) => '<a href="' + href + '"' + (page === p ? ' class="on
 const nav = document.createElement("header");
 nav.id = "nav";
 nav.innerHTML = '<div class="wrap"><a class="brand" href="./"><img src="logo.png" alt=""><span>R9inycord 2</span></a><div class="menu">' +
- dd("Discover", [item("plugins.html", "plug", "Plugins", "Every plugin in R9inycord 2"), item("docs.html#css", "css", "Themes &amp; CSS", "Make Discord look how you want"), item("./#new", "star", "What's new", "Changes in the latest version")]) +
+ dd("Discover", [item("plugins.html", "plug", "Plugins", "Every plugin in R9inycord 2"), item("docs.html#css", "css", "Themes &amp; CSS", "Make Discord look how you want"), item("./#new", "star", "What's new", "Changes in the latest version"), item("phoenix.html", "star", "Phoenix (testing)", "R9inycord 2 for Discord Phoenix")]) +
  dd("Resources", [item("./#install", "dl", "Download", "Get the R9inycord 2 installer"), item("docs.html", "book", "Documentation", "Learn how to use R9inycord 2"), item(REPO, "code", "Source code", "View the R9inycord 2 repository", 1)]) +
  dd("Community", community) +
  top("news.html", "News", "news") + top("team.html", "Team", "team") + top("docs.html", "Docs", "docs") +
@@ -51,7 +51,7 @@ burger.addEventListener("click", () => { const o = nav.classList.toggle("mopen")
 nav.querySelectorAll(".panel a, .menu>a").forEach(a => a.addEventListener("click", () => { closeAll(); nav.classList.remove("mopen"); }));
 
 const foot = document.createElement("footer");
-foot.innerHTML = '<div class="wrap"><span>R9inycord 2 is open source under GPL-3.0. Not affiliated with Discord.</span><nav><a href="plugins.html">Plugins</a><a href="news.html">News</a><a href="team.html">Team</a><a href="docs.html">Docs</a><a href="' + REPO + '">Source code</a></nav></div>';
+foot.innerHTML = '<div class="wrap"><span>R9inycord 2 is open source under GPL-3.0. Not affiliated with Discord.</span><nav><a href="plugins.html">Plugins</a><a href="phoenix.html">Phoenix</a><a href="news.html">News</a><a href="team.html">Team</a><a href="docs.html">Docs</a><a href="' + REPO + '">Source code</a></nav></div>';
 document.body.append(foot);
 
 let rel = null;
