@@ -1,4 +1,5 @@
 name: Phoenix plugin status
+# Runs every day at 10:41 UTC; can also be started by hand from the Actions tab.
 
 # Keeps the plugin list on the website's Phoenix page up to date as more plugins are ported.
 
