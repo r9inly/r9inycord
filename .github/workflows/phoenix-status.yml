@@ -1,11 +1,13 @@
-name: Phoenix plugin status
-# Runs every day at 10:41 UTC; can also be started by hand from the Actions tab.
+name: Website updates
+# Runs twice a day (10:41 and 22:41 UTC); can also be started by hand from the Actions tab.
 
-# Keeps the plugin list on the website's Phoenix page up to date as more plugins are ported.
+# Keeps the website current: the plugin list on the Phoenix page, and the News page,
+# which gets a post for every new R9inycord 2 release and every Phoenix plugin that starts working.
 
 on:
     schedule:
         - cron: "41 10 * * *"
+        - cron: "41 22 * * *"
     workflow_dispatch:
 
 permissions:
@@ -22,11 +24,15 @@ jobs:
                   git show FETCH_HEAD:docs/parity.md > /tmp/status.md
             - name: Update the page
               run: python3 scripts/update_phoenix_status.py /tmp/status.md
+            - name: Write news posts
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+              run: python3 scripts/update_news.py
             - name: Publish
               run: |
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                  git add docs/phoenix.html
+                  git add docs/phoenix.html docs/news.json
                   git diff --cached --quiet && exit 0
-                  git commit -m "Website: update Phoenix plugin status"
+                  git commit -m "Website: update Phoenix status and news"
                   git push
