@@ -1,9 +1,10 @@
 {
- "_about": "News for the website. Add hand-written posts to 'posts' (newest first is fine, the page sorts by date). kind: release, phoenix or announcement. 'important': true pins a post to the top. 'state' is kept by scripts/update_news.py; don't edit it.",
+ "_about": "News for the website. 'version' picks the page: r9inycord2 (news.html), phoenix (phoenix-news.html) or both. 'kind': release or announcement for R9inycord 2; plugins, update or announcement for Phoenix. 'important': true pins a post to the top for 45 days. 'state' is kept by scripts/update_news.py; don't edit it.",
  "posts": [
   {
    "date": "2026-12-17",
-   "kind": "phoenix",
+   "version": "phoenix",
+   "kind": "update",
    "title": "Phoenix tester build: a big update",
    "text": "R9inycord 2 for Phoenix got its biggest update yet, with about a hundred changes.",
    "points": [
@@ -17,7 +18,8 @@
   },
   {
    "date": "2026-12-17",
-   "kind": "phoenix",
+   "version": "phoenix",
+   "kind": "plugins",
    "title": "Phoenix: 1 more plugin works",
    "text": "R9inycord 2 for Phoenix keeps growing: 79 plugins work fully now.",
    "points": [
@@ -27,6 +29,7 @@
   },
   {
    "date": "2026-12-16",
+   "version": "r9inycord2",
    "kind": "announcement",
    "important": true,
    "title": "Installed R9inycord 2 before December 16? Reinstall once",
@@ -36,6 +39,7 @@
   },
   {
    "date": "2026-12-16",
+   "version": "both",
    "kind": "announcement",
    "title": "The website has a new address",
    "text": "The R9inycord website now lives at r9inly.github.io/r9inycord, and the GitHub account is now r9inly. Old darkwinterr.github.io links no longer work, so update any bookmarks.",
@@ -44,7 +48,8 @@
   },
   {
    "date": "2026-12-16",
-   "kind": "phoenix",
+   "version": "both",
+   "kind": "announcement",
    "title": "R9inycord 2 for Discord Phoenix is in testing",
    "text": "Discord is rebuilding its desktop app as Discord Phoenix, and R9inycord 2 for Phoenix is coming soon. It's in private testing on Windows for now. Many plugins already work, some only partly, and the rest are on the way.",
    "points": [],
@@ -52,6 +57,7 @@
   },
   {
    "date": "2026-12-15",
+   "version": "r9inycord2",
    "kind": "announcement",
    "title": "R9inycord 2 is here",
    "text": "We're releasing R9inycord 2 so it's easier for us to push updates, including Discord Phoenix support soon. The original R9inycord won't get many updates anymore, so switch to R9inycord 2 to keep getting new features and fixes.",
@@ -60,6 +66,7 @@
   },
   {
    "date": "2026-12-11",
+   "version": "r9inycord2",
    "kind": "announcement",
    "title": "R9inycord 2 has a website",
    "text": "Download R9inycord 2, browse every plugin and read the docs, all in one place.",

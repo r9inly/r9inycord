@@ -1,6 +1,6 @@
 """Add news posts to docs/news.json for anything new since the last run.
 
-Writes a post for:
+Writes a post for (news.html shows version r9inycord2, phoenix-news.html shows phoenix):
   * every new R9inycord 2 release, listing the changes since the release before it
   * Phoenix plugins that started working (or partly working) since the last run
 
@@ -71,6 +71,7 @@ def release_posts(news: dict) -> list[dict]:
                 print(f"compare {prev}...{tag}: skipped,", err)
         posts.append({
             "date": r["published_at"][:10],
+            "version": "r9inycord2",
             "kind": "release",
             "title": f"R9inycord 2 {tag} is out",
             "text": "R9inycord 2 updates itself, or download it again from the website." if points
@@ -108,7 +109,8 @@ def phoenix_posts(news: dict) -> list[dict]:
     points = [f"{n} now works" for n in works] + [f"{n} now partly works" for n in partly]
     return [{
         "date": datetime.date.today().isoformat(),
-        "kind": "phoenix",
+        "version": "phoenix",
+        "kind": "plugins",
         "title": "Phoenix: " + " and ".join(bits),
         "text": f"R9inycord 2 for Phoenix keeps growing: {total} plugins work fully now.",
         "points": points[:12] + ([f"…and {len(points) - 12} more"] if len(points) > 12 else []),

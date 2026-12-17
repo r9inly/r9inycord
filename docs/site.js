@@ -19,7 +19,9 @@ const ic = {
  code: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
  gh: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/>',
- menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+ menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+ news: '<path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>',
+ bird: '<path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5C9.8 8.3 11 9 11 9c0-3 1-5 1-7z"/><path d="M8 14c-2 1-4 3-4 7h16c0-4-2-6-4-7"/>'
 };
 const svg = (k, sw) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[k] + '</svg>';
 const item = (href, k, t, s, ext) => '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + svg(k, 1.8) + '<b>' + t + '</b><span>' + s + '</span></a>';
@@ -37,7 +39,7 @@ nav.innerHTML = '<div class="wrap"><a class="brand" href="./"><img src="logo.png
  dd("Discover", [item("plugins.html", "plug", "Plugins", "Every plugin in R9inycord 2"), item("docs.html#css", "css", "Themes &amp; CSS", "Make Discord look how you want"), item("./#new", "star", "What's new", "Changes in the latest version"), item("phoenix.html", "star", "Phoenix (testing)", "R9inycord 2 for Discord Phoenix")]) +
  dd("Resources", [item("./#install", "dl", "Download", "Get the R9inycord 2 installer"), item("docs.html", "book", "Documentation", "Learn how to use R9inycord 2"), item(REPO, "code", "Source code", "View the R9inycord 2 repository", 1)]) +
  dd("Community", community) +
- top("news.html", "News", "news") + top("team.html", "Team", "team") + top("docs.html", "Docs", "docs") +
+ dd("News", [item("news.html", "news", "R9inycord 2 news", "Releases and announcements"), item("phoenix-news.html", "bird", "Phoenix news", "Plugin progress and tester builds")]) + top("team.html", "Team", "team") + top("docs.html", "Docs", "docs") +
  '</div><a class="btn main sm navdl" href="./#install">' + svg("dl", 2.2) + 'Download</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false">' + svg("menu") + '</button></div>';
 document.body.prepend(nav);
 
@@ -51,7 +53,7 @@ burger.addEventListener("click", () => { const o = nav.classList.toggle("mopen")
 nav.querySelectorAll(".panel a, .menu>a").forEach(a => a.addEventListener("click", () => { closeAll(); nav.classList.remove("mopen"); }));
 
 const foot = document.createElement("footer");
-foot.innerHTML = '<div class="wrap"><span>R9inycord 2 is open source under GPL-3.0. Not affiliated with Discord.</span><nav><a href="plugins.html">Plugins</a><a href="phoenix.html">Phoenix</a><a href="news.html">News</a><a href="team.html">Team</a><a href="docs.html">Docs</a><a href="' + REPO + '">Source code</a></nav></div>';
+foot.innerHTML = '<div class="wrap"><span>R9inycord 2 is open source under GPL-3.0. Not affiliated with Discord.</span><nav><a href="plugins.html">Plugins</a><a href="phoenix.html">Phoenix</a><a href="news.html">News</a><a href="phoenix-news.html">Phoenix news</a><a href="team.html">Team</a><a href="docs.html">Docs</a><a href="' + REPO + '">Source code</a></nav></div>';
 document.body.append(foot);
 
 let rel = null;

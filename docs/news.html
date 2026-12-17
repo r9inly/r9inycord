@@ -11,51 +11,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>
-.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:28px}
-.feat{padding:clamp(24px,3.5vw,40px);display:flex;flex-direction:column;gap:12px;text-decoration:none;grid-column:1/-1;background:radial-gradient(120% 140% at 0% 0%,rgba(136,107,191,.22),transparent 60%),var(--card);border-color:#3a2f52}
-.feat h2{font:800 clamp(26px,3.4vw,38px)/1.12 Archivo,sans-serif;letter-spacing:-.02em}
-.feat p{color:#c9c9c9;font-size:17px;max-width:760px}
-.top .pin{grid-column:1/-1}
-.pin{border-color:#6b4fa3;background:linear-gradient(180deg,rgba(136,107,191,.14),rgba(136,107,191,.04)),var(--card)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}
-.chip{font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--mute);cursor:pointer}
-.chip:hover{color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.chip b{font-weight:600;opacity:.7;margin-left:4px}
-.feed .sp{margin-left:auto;color:var(--dim);font-size:14px}
-.month{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:28px 0 12px}
-.month:first-child{margin-top:0}
-.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
-.n{padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .15s,background .15s,transform .15s}
-a.n:hover,a.feat:hover{border-color:#4a3d66;transform:translateY(-1px)}
-.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.n time,.feat time{font-size:13.5px;color:var(--dim)}
-.n h2{font:700 20px Inter,sans-serif;letter-spacing:-.01em;line-height:1.28}
-.n p{color:var(--mute);font-size:15px}
-.k{font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;border:1px solid #2c2c2c;background:#1c1c1c;color:#cfcfcf}
-.k.release{background:rgba(136,107,191,.16);border-color:#4a3d66;color:#d9c4f3}
-.k.phoenix{background:rgba(232,140,80,.12);border-color:#5a3b26;color:#f2b48a}
-.k.announcement{background:#1c1c1c}
-.k.new{background:var(--accent);border-color:var(--accent);color:#fff}
-ul.pts{list-style:none;padding:0;margin-left:0;display:flex;flex-direction:column;gap:6px;margin-top:2px}
-ul.pts li{position:relative;padding-left:18px;color:#cfcfcf;font-size:14.5px}
-ul.pts li:before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--accent-soft)}
-.feat ul.pts li{font-size:16px}
-.more{color:var(--accent-soft);font-size:14px;font-weight:600;margin-top:auto}
-</style>
 </head>
-<body data-page="news">
+<body class="news" data-page="news" data-version="r9inycord2">
 <section class="band ph"><div class="wrap">
  <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>News</h1>
- <p>New releases, Phoenix progress and announcements from R9inycord 2. Updated automatically.</p>
+ <p>New releases and announcements for R9inycord 2 on the regular Discord app. Updated automatically.</p>
+ <nav class="vs" aria-label="Which version"><a href="news.html" class="on" aria-current="page">R9inycord 2</a><a href="phoenix-news.html">Discord Phoenix</a></nav>
 </div></section>
 <section class="band sub"><div class="wrap">
  <div class="top" id="top"></div>
  <div class="bar feed" role="group" aria-label="Show">
   <button class="chip" data-f="all" aria-pressed="true">All</button>
   <button class="chip" data-f="release" aria-pressed="false">Releases</button>
-  <button class="chip" data-f="phoenix" aria-pressed="false">Phoenix</button>
   <button class="chip" data-f="announcement" aria-pressed="false">Announcements</button>
   <span class="sp" id="count"></span>
  </div>
@@ -63,62 +30,6 @@ ul.pts li:before{content:"";position:absolute;left:3px;top:.6em;width:6px;height
  <p class="empty" id="none" hidden>No news here yet.</p>
 </div></section>
 <script src="site.js"></script>
-<script>
-{
-// Posts come from news.json, which scripts/update_news.py keeps up to date every day.
-// A release published since then is shown straight from GitHub until the next update.
-const $ = id => document.getElementById(id), esc = R9.esc;
-const LABEL = { release: "Release", phoenix: "Phoenix", announcement: "Announcement" };
-const local = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-const isNew = p => Date.now() - p.when < 3 * 864e5;
-const pts = (p, max) => {
- const list = p.points || [];
- if (!list.length) return "";
- const shown = list.slice(0, max), rest = list.length - shown.length;
- return '<ul class="pts">' + shown.map(x => "<li>" + esc(x) + "</li>").join("") + (rest > 0 ? "<li>…and " + rest + " more</li>" : "") + "</ul>";
-};
-const meta = p => '<div class="meta"><span class="k ' + p.kind + '">' + LABEL[p.kind] + "</span>" + (isNew(p) ? '<span class="k new">New</span>' : "") + "<time>" + esc(R9.date(p.when)) + "</time></div>";
-const open = (p, cls) => p.link ? '<a class="card ' + cls + '" href="' + esc(p.link) + '">' : '<div class="card ' + cls + '">';
-const close = p => (p.link ? '<span class="more">' + (p.kind === "release" ? "See the release →" : "Read more →") + "</span></a>" : "</div>");
-const card = p => open(p, "n" + (p.important ? " pin" : "")) + meta(p) + "<h2>" + esc(p.title) + "</h2><p>" + esc(p.text) + "</p>" + pts(p, 4) + close(p);
-const feat = p => open(p, "feat" + (p.important ? " pin" : "")) + meta(p) + "<h2>" + esc(p.title) + "</h2><p>" + esc(p.text) + "</p>" + pts(p, 6) + close(p);
-
-let all = [], filter = "all";
-const render = () => {
- const pinned = all.filter(p => p.important && Date.now() - p.when < 45 * 864e5);
- const latest = all.find(p => !pinned.includes(p));
- $("top").innerHTML = (latest ? feat(latest) : "") + pinned.map(card).join("");
- const rest = all.filter(p => p !== latest && !pinned.includes(p) && (filter === "all" || p.kind === filter));
- const months = [];
- for (const p of rest) {
-  const m = p.when.toLocaleDateString(undefined, { month: "long", year: "numeric" });
-  if (!months.length || months[months.length - 1].m !== m) months.push({ m, items: [] });
-  months[months.length - 1].items.push(p);
- }
- $("list").innerHTML = months.map(g => '<h3 class="month">' + esc(g.m) + '</h3><div class="nl">' + g.items.map(card).join("") + "</div>").join("");
- $("none").hidden = rest.length > 0;
- const n = all.filter(p => filter === "all" || p.kind === filter).length;
- $("count").textContent = n + (n === 1 ? " post" : " posts");
-};
-document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
- filter = b.dataset.f;
- document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
- render();
-});
-
-Promise.all([
- fetch("news.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { posts: [] }).catch(() => ({ posts: [] })),
- R9.releases()
-]).then(([news, rel]) => {
- const seen = new Set((news.state && news.state.releases) || []);
- const fresh = (Array.isArray(rel) ? rel : []).filter(r => !r.draft && r.published_at && !seen.has(r.tag_name)).map(r => ({
-  kind: "release", date: r.published_at.slice(0, 10), title: "R9inycord 2 " + r.tag_name + " is out",
-  text: "A new version just came out. R9inycord 2 updates itself, or download it again from the website.", points: R9.bullets(r.body), link: r.html_url
- }));
- all = fresh.concat(news.posts || []).map(p => ({ ...p, when: local(p.date) })).sort((a, b) => b.when - a.when);
- render();
-});
-}
-</script>
+<script src="news.js"></script>
 </body>
 </html>
