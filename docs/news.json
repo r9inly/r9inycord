@@ -3,6 +3,22 @@
  "posts": [
   {
    "date": "2026-12-17",
+   "version": "phoenix",
+   "kind": "update",
+   "title": "Phoenix tester build: plugins move to the new system",
+   "text": "Another big tester update. Most of the remaining plugins now use the new Phoenix plugin system, so they fit in better with Discord.",
+   "points": [
+    "Right-click menu items show up where Discord puts them (ImageZoom, ViewIcons, PermissionsViewer, ReviewDB and more)",
+    "Timezones shows each person's local time on their messages",
+    "MessagePeek shows when the last message was sent in your DM list",
+    "ZipPreview previews show up in your message history",
+    "Sidebar chat opens in its own popout",
+    "Support commands are now /r9inycord-debug and /r9inycord-plugins"
+   ],
+   "link": "phoenix.html"
+  },
+  {
+   "date": "2026-12-17",
    "version": "r9inycord2",
    "kind": "release",
    "title": "R9inycord 2 v2.0.19 is out",
