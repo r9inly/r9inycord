@@ -6,12 +6,12 @@
    "version": "r9inycord2",
    "kind": "release",
    "title": "R9inycord 2 v2.0.25: a behind-the-scenes fix",
-   "text": "Nothing changes for you in this one, and you don't need to do anything. If v2.0.24 works for you, you're good. R9inycord 2 will pick up v2.0.25 by itself whenever it next updates.",
+   "text": "Nothing changes for you in this one, and you don't need to do anything. If R9inycord 2 v2.0.24 works for you, you're good. R9inycord 2 will pick up v2.0.25 by itself whenever it next updates.",
    "points": [
-    "What broke: the Fake Nitro clips update came with a line of leftover code that was never used",
-    "Why it mattered: it didn't affect Discord or any plugin, but it made our automatic code check fail on GitHub",
+    "What broke: the R9inycord 2 update that added clips to Fake Nitro came with a line of leftover code that was never used",
+    "Why it mattered: it didn't affect Discord or any plugin, but it made R9inycord 2's automatic code check fail on GitHub",
     "The fix: removed the unused line so the code check passes again",
-    "Everything from v2.0.24 (clips in Fake Nitro, Clips Enhancements, the screenshare and plugin fixes) is unchanged"
+    "Everything from R9inycord 2 v2.0.24 (clips in Fake Nitro, Clips Enhancements, the screenshare and plugin fixes) is unchanged"
    ],
    "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.25"
   },
@@ -23,7 +23,7 @@
    "text": "R9inycord 2 updates itself, or download it again from the website. This one also includes the fixes from v2.0.23.",
    "points": [
     "Fake Nitro can send clips, and Clips Enhancements has more options",
-    "Plugins broken by a Discord update work again",
+    "A Discord update changed the parts of Discord some plugins hook into, so they stopped working. Fixed: Channel Badges, Fast Delete Channels, Song Spotlight, Unread Badge Count, Show Me Your Name, Typing Indicator and extra profile sections",
     "More Stickers no longer crashes",
     "Ping Notifications and Limitless Screenshare fixes",
     "Screenshare and small fixes"
