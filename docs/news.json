@@ -2,6 +2,21 @@
  "_about": "News for the website. 'version' picks the page: r9inycord2 (news.html), phoenix (phoenix-news.html) or both. 'kind': release or announcement for R9inycord 2; plugins, update or announcement for Phoenix. 'important': true pins a post to the top for 45 days. 'state' is kept by scripts/update_news.py; don't edit it.",
  "posts": [
   {
+   "date": "2026-12-19",
+   "version": "r9inycord2",
+   "kind": "release",
+   "title": "R9inycord 2 v2.0.24 is out",
+   "text": "R9inycord 2 updates itself, or download it again from the website. This one also includes the fixes from v2.0.23.",
+   "points": [
+    "Fake Nitro can send clips, and Clips Enhancements has more options",
+    "Plugins broken by a Discord update work again",
+    "More Stickers no longer crashes",
+    "Ping Notifications and Limitless Screenshare fixes",
+    "Screenshare and small fixes"
+   ],
+   "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.24"
+  },
+  {
    "date": "2026-12-18",
    "version": "r9inycord2",
    "kind": "release",
