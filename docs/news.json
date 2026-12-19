@@ -5,6 +5,34 @@
    "date": "2026-12-19",
    "version": "r9inycord2",
    "kind": "release",
+   "title": "R9inycord 2 v2.0.26: clearer settings and a new update popup",
+   "text": "R9inycord 2 updates itself, or download it again from the website.",
+   "points": [
+    "New Update R9inycord 2? popup in the bottom right: click Update now, then Restart now",
+    "Support Server and Website buttons on the R9inycord 2 settings page",
+    "Settings renamed so it's clear what they do, like Use My Custom CSS, Stop Discord Tracking and Keep Discord Running in the Background",
+    "Plugins page shows how many plugins you have on, with a warning past 50, since too many can make Discord lag",
+    "Warnings have new, easier to read colors"
+   ],
+   "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.26"
+  },
+  {
+   "date": "2026-12-19",
+   "version": "phoenix",
+   "kind": "update",
+   "title": "Phoenix tester build: clearer settings",
+   "text": "The R9inycord 2 settings in Discord Phoenix got the same clean-up as regular R9inycord 2.",
+   "points": [
+    "Support Server and Website buttons on the R9inycord 2 settings page",
+    "Settings and plugin filters renamed so it's clear what they do",
+    "Plugins page warns you when more than 50 plugins are on, since too many can make Discord lag"
+   ],
+   "link": "phoenix.html"
+  },
+  {
+   "date": "2026-12-19",
+   "version": "r9inycord2",
+   "kind": "release",
    "title": "R9inycord 2 v2.0.25: a behind-the-scenes fix",
    "text": "Nothing changes for you in this one, and you don't need to do anything. If R9inycord 2 v2.0.24 works for you, you're good. R9inycord 2 will pick up v2.0.25 by itself whenever it next updates.",
    "points": [
