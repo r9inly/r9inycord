@@ -5,6 +5,20 @@
    "date": "2026-12-19",
    "version": "r9inycord2",
    "kind": "release",
+   "title": "R9inycord 2 v2.0.27: badges and plugin safety",
+   "text": "R9inycord 2 updates itself, or download it again from the website.",
+   "points": [
+    "R9inycord 2 badges on profiles: Owner, Supporter, Contributor, Tester and Helper",
+    "Plugins that break Discord's rules, like self-bots, spam and mass DMs, are blocked so they can't get your account banned",
+    "If a blocked plugin was on, R9inycord 2 turns it off and tells you why",
+    "Blocked plugins show as locked on the Plugins page, with the reason when you hover them"
+   ],
+   "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.27"
+  },
+  {
+   "date": "2026-12-19",
+   "version": "r9inycord2",
+   "kind": "release",
    "title": "R9inycord 2 v2.0.26: clearer settings and a new update popup",
    "text": "R9inycord 2 updates itself, or download it again from the website.",
    "points": [
