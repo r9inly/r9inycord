@@ -5,6 +5,20 @@
       "date": "2026-12-20",
       "version": "r9inycord2",
       "kind": "release",
+      "title": "R9inycord 2 v2.0.32 is out",
+      "text": "New look for popups and a cleaner plugins page. R9inycord 2 updates itself, or download it again from the website.",
+      "points": [
+        "New R9inycord look for the update and support popups",
+        "New Restart now card after turning plugins on or off",
+        "The support popup now takes you straight to the R9inycord 2 support server",
+        "Theme Library has been removed"
+      ],
+      "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.32"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "r9inycord2",
+      "kind": "release",
       "title": "R9inycord 2 v2.0.30 is out",
       "text": "A tidier settings menu. R9inycord 2 updates itself, or download it again from the website.",
       "points": [
