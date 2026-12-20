@@ -3,6 +3,20 @@
  "posts": [
   {
    "date": "2026-12-19",
+   "version": "phoenix",
+   "kind": "update",
+   "title": "Phoenix tester build: no more AFK channel moves",
+   "text": "A new tester build with fixes for calls and the message logger.",
+   "points": [
+    "DisableCallIdle: going idle in a server call no longer moves you to the AFK channel",
+    "DisableCallIdle: you still don't get kicked from DM calls after 3 minutes",
+    "RandomVoice: the avoid AFK channel option works now",
+    "MessageLoggerEnhanced: the ignore muted servers, categories and channels options work now"
+   ],
+   "link": "phoenix.html"
+  },
+  {
+   "date": "2026-12-19",
    "version": "r9inycord2",
    "kind": "release",
    "title": "R9inycord 2 v2.0.27: badges and plugin safety",
