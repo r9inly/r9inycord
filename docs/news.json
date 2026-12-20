@@ -5,6 +5,20 @@
       "date": "2026-12-20",
       "version": "r9inycord2",
       "kind": "release",
+      "title": "R9inycord 2 v2.0.30 is out",
+      "text": "A tidier settings menu. R9inycord 2 updates itself, or download it again from the website.",
+      "points": [
+        "Theme Studio and Theme Library now sit right under Themes",
+        "Changelog is now called What's New",
+        "New icons for Diagnostics and Theme Studio",
+        "Theme Library is turned on for everyone"
+      ],
+      "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.30"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "r9inycord2",
+      "kind": "release",
       "title": "R9inycord 2 v2.0.29 is out",
       "text": "New Diagnostics page and Theme Studio. R9inycord 2 updates itself, or download it again from the website.",
       "points": [
