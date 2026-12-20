@@ -55,8 +55,18 @@ Promise.all([
  }));
  all = fresh.concat(news.posts || [])
   .filter(p => p.version === VERSION || p.version === "both")
-  .map(p => ({ ...p, when: local(p.date) }))
-  .sort((a, b) => b.when - a.when);
+  .map(p => ({ ...p, when: local(p.date) }));
+ // The same release can have an automatic post and a written one: keep the fuller one.
+ const best = new Map();
+ for (const p of all) {
+  const key = p.link && /\/releases\/tag\//.test(p.link) ? p.link : Symbol();
+  const score = q => (q.points || []).length + (/ is out$/.test(q.title) ? 0 : 100);
+  if (!best.has(key) || score(p) > score(best.get(key))) best.set(key, p);
+ }
+ // Newest first; on the same day, the higher version first.
+ const ver = p => ((p.title + " " + (p.link || "")).match(/v?(\d+)\.(\d+)\.(\d+)/) || [0, 0, 0, 0]).slice(1).map(Number);
+ const byVer = (a, b) => { const x = ver(a), y = ver(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; };
+ all = [...best.values()].sort((a, b) => b.when - a.when || byVer(a, b));
  render();
 });
 }

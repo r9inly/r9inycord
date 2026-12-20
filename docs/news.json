@@ -75,8 +75,8 @@
    "title": "R9inycord 2 v2.0.28 is out",
    "text": "R9inycord 2 updates itself, or download it again from the website.",
    "points": [
-    "Keep badges and the plugin block list in this repo (data/)",
-    "Without publishing a release when only they change"
+    "New badges and plugin blocks now reach everyone faster, without needing an app update",
+    "Small behind-the-scenes improvements"
    ],
    "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.28"
   },

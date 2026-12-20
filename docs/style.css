@@ -104,3 +104,52 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 .news .vs a.on{background:var(--accent);color:#fff}
 .news .k.plugins{background:rgba(80,190,130,.12);border-color:#25503a;color:#9be0b8}
 .news .k.update{background:rgba(232,140,80,.12);border-color:#5a3b26;color:#f2b48a}
+
+/* ---------- motion & glow (shared by every page) ---------- */
+@property --spin{syntax:"<angle>";initial-value:0deg;inherits:false}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:
+ radial-gradient(40vmax 30vmax at 15% 10%,rgba(136,107,191,.16),transparent 60%),
+ radial-gradient(36vmax 28vmax at 90% 30%,rgba(195,160,235,.08),transparent 60%),
+ radial-gradient(44vmax 30vmax at 50% 110%,rgba(110,80,180,.12),transparent 60%);
+ animation:aurora 26s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(-3vmax,2vmax,0) rotate(4deg)}100%{transform:translate3d(2vmax,-2vmax,0) rotate(-3deg)}}
+body{background:transparent}
+html{background:var(--bg)}
+
+/* cards light up where the pointer is */
+.glow{position:relative;isolation:isolate}
+.glow::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .25s;
+ background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(195,160,235,.75),rgba(136,107,191,.15) 45%,transparent 70%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;z-index:-1;
+ background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(136,107,191,.12),transparent 60%)}
+.glow:hover::after,.glow:hover::before{opacity:1}
+
+/* main buttons get a slowly turning glowing edge */
+.btn.main{position:relative;isolation:isolate}
+.btn.main::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;padding:2px;
+ background:conic-gradient(from var(--spin),transparent 0 55%,#e9dcff 70%,#a184d6 80%,transparent 92%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:spin 4.5s linear infinite;opacity:.9}
+.btn.main:hover{box-shadow:0 14px 44px -10px rgba(161,132,214,.85)}
+@keyframes spin{to{--spin:360deg}}
+
+/* sections ease in once as you reach them */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.08s}.rv[data-d="2"]{transition-delay:.16s}.rv[data-d="3"]{transition-delay:.24s}.rv[data-d="4"]{transition-delay:.32s}
+
+/* inner page headers glow too */
+.ph h1{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ph h1 svg{color:var(--accent-soft)}
+.card{transition:border-color .2s,transform .2s}
+#nav{transition:background .3s,box-shadow .3s}
+#nav.scrolled{background:rgba(5,5,5,.9);box-shadow:0 10px 40px -20px rgba(136,107,191,.5)}
+.brand img{transition:transform .4s cubic-bezier(.2,.8,.2,1.4),box-shadow .3s}
+.brand:hover img{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 24px rgba(161,132,214,.7)}
+.menu>a.on{box-shadow:0 0 18px -4px rgba(136,107,191,.8) inset}
+
+@media(prefers-reduced-motion:reduce){
+ body::before,.btn.main::before{animation:none}
+ .rv{opacity:1;transform:none;transition:none}
+}

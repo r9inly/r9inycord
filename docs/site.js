@@ -1,7 +1,7 @@
 {
 // Shared menu, footer and download links for every page of the site.
 // To add a Discord server to the Community menu, put its invite link here.
-const DISCORD = "";
+const DISCORD = "https://discord.gg/uW4RAu6JWV";
 
 const REPO = "https://github.com/r9inly/r9inycord-2";
 const DL = REPO + "/releases/latest/download/";
@@ -53,12 +53,35 @@ burger.addEventListener("click", () => { const o = nav.classList.toggle("mopen")
 nav.querySelectorAll(".panel a, .menu>a").forEach(a => a.addEventListener("click", () => { closeAll(); nav.classList.remove("mopen"); }));
 
 const foot = document.createElement("footer");
-foot.innerHTML = '<div class="wrap"><span>R9inycord 2 is open source under GPL-3.0. Not affiliated with Discord.</span><nav><a href="plugins.html">Plugins</a><a href="phoenix.html">Phoenix</a><a href="news.html">News</a><a href="phoenix-news.html">Phoenix news</a><a href="team.html">Team</a><a href="docs.html">Docs</a><a href="' + REPO + '">Source code</a></nav></div>';
+foot.innerHTML = '<div class="wrap"><span>R9inycord 2 is open source under GPL-3.0. Not affiliated with Discord.</span><nav><a href="plugins.html">Plugins</a><a href="phoenix.html">Phoenix</a><a href="news.html">News</a><a href="phoenix-news.html">Phoenix news</a><a href="team.html">Team</a><a href="docs.html">Docs</a><a href="' + DISCORD + '" target="_blank" rel="noopener">Support server</a><a href="' + REPO + '">Source code</a></nav></div>';
 document.body.append(foot);
+
+// Glow under the pointer on cards, a shadow on the menu once you scroll, and sections that ease in.
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.addEventListener("pointermove", e => {
+ const c = e.target.closest && e.target.closest(".glow");
+ if (!c) return;
+ const r = c.getBoundingClientRect();
+ c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+ c.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
+const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const reveal = root => {
+ const els = [...(root || document).querySelectorAll(".rv:not(.in)")];
+ if (still || !("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+ const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+ els.forEach(el => io.observe(el));
+};
+document.addEventListener("DOMContentLoaded", () => reveal());
+if (document.readyState !== "loading") reveal();
+// Lists the pages draw later (plugins, news) get the glow as well.
+new MutationObserver(() => document.querySelectorAll(".card:not(.glow), .n:not(.glow)").forEach(el => el.classList.add("glow"))).observe(document.body, { childList: true, subtree: true });
+document.querySelectorAll(".card, .n").forEach(el => el.classList.add("glow"));
 
 let rel = null;
 window.R9 = {
- REPO, WIN, MAC, isMac, svg,
+ REPO, WIN, MAC, isMac, svg, reveal, still, DISCORD,
  esc: s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
  date: d => new Date(d).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }),
  releases: () => rel || (rel = fetch("https://api.github.com/repos/r9inly/r9inycord-2/releases?per_page=30").then(r => r.ok ? r.json() : []).catch(() => [])),
