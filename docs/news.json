@@ -5,6 +5,20 @@
    "date": "2026-12-20",
    "version": "r9inycord2",
    "kind": "release",
+   "title": "R9inycord 2 v2.0.34 is out",
+   "text": "R9inycord 2 updates itself, or download it again from the website.",
+   "points": [
+    "Badges: Give supporter to 702627721888399471",
+    "Badges: Give tester to 702627721888399471",
+    "Support card: white text on the purple",
+    "Formatter: skip the Owner Panel's data files"
+   ],
+   "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.34"
+  },
+  {
+   "date": "2026-12-20",
+   "version": "r9inycord2",
+   "kind": "release",
    "title": "R9inycord 2 v2.0.29 is out",
    "text": "R9inycord 2 updates itself, or download it again from the website.",
    "points": [
@@ -443,6 +457,7 @@
    "v2.0.31",
    "v2.0.32",
    "v2.0.33",
+   "v2.0.34",
    "v2.0.4",
    "v2.0.5",
    "v2.0.6",
