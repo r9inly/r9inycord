@@ -5,6 +5,17 @@
    "date": "2026-12-24",
    "version": "phoenix",
    "kind": "plugins",
+   "title": "Phoenix: 1 partly works",
+   "text": "R9inycord 2 for Phoenix keeps growing: 95 plugins work fully now.",
+   "points": [
+    "bannersEverywhere now partly works"
+   ],
+   "link": "phoenix.html"
+  },
+  {
+   "date": "2026-12-24",
+   "version": "phoenix",
+   "kind": "plugins",
    "title": "Phoenix: 7 more plugins work",
    "text": "R9inycord 2 for Phoenix keeps growing: 95 plugins work fully now.",
    "points": [
@@ -520,7 +531,7 @@
    "autoDndWhilePlaying": "works",
    "autoJumpToMessage": "works",
    "autoZipper": "works",
-   "bannersEverywhere": "soon",
+   "bannersEverywhere": "partial",
    "baseDecoder": "works",
    "betterActivities": "partial",
    "betterAudioPlayer": "soon",
