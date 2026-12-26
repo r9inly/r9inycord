@@ -667,7 +667,7 @@
    "gifCollections": "partial",
    "gifMaker": "partial",
    "gifPaste": "works",
-   "gifProviderSwitcher": "works",
+   "gifProviderSwitcher": "partial",
    "githubRepos": "partial",
    "globalBadges": "partial",
    "googleThat": "works",
