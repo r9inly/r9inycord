@@ -2,6 +2,20 @@
  "_about": "News for the website. 'version' picks the page: r9inycord2 (news.html), phoenix (phoenix-news.html) or both. 'kind': release or announcement for R9inycord 2; plugins, update or announcement for Phoenix. 'important': true pins a post to the top for 45 days. 'state' is kept by scripts/update_news.py; don't edit it.",
  "posts": [
   {
+   "date": "2026-12-30",
+   "version": "phoenix",
+   "kind": "plugins",
+   "title": "Phoenix: 4 more plugins work",
+   "text": "R9inycord 2 for Phoenix keeps growing: 156 plugins work fully now.",
+   "points": [
+    "downloadAllAttachments now works",
+    "noMaskedUrlPaste now works",
+    "noPendingCount now works",
+    "partyMode now works"
+   ],
+   "link": "phoenix.html"
+  },
+  {
    "date": "2026-12-29",
    "version": "phoenix",
    "kind": "plugins",
@@ -669,7 +683,7 @@
    "disableCameras": "works",
    "discordDevBanner": "partial",
    "dontRoundMyTimestamps": "works",
-   "downloadAllAttachments": "partial",
+   "downloadAllAttachments": "works",
    "draftNavigator": "partial",
    "dragFavoriteEmotes": "partial",
    "dragify": "partial",
@@ -779,12 +793,12 @@
    "noBlockedMessages": "partial",
    "noDevtoolsWarning": "soon",
    "noF1": "works",
-   "noMaskedUrlPaste": "partial",
+   "noMaskedUrlPaste": "works",
    "noMiddleClickPaste": "works",
    "noMosaic": "partial",
    "noNitroUpsell": "works",
    "noOnboardingDelay": "works",
-   "noPendingCount": "partial",
+   "noPendingCount": "works",
    "noProfileThemes": "partial",
    "noPushToTalk": "works",
    "noReplyMention": "partial",
@@ -802,7 +816,7 @@
    "openInMpv": "partial",
    "orbolayBridge": "partial",
    "overrideForumDefaults": "works",
-   "partyMode": "partial",
+   "partyMode": "works",
    "pauseInvitesForever": "works",
    "pendingFriendRequest": "works",
    "permissionFreeWill": "works",
