@@ -5,6 +5,23 @@
       "date": "2026-12-31",
       "version": "r9inycord2",
       "kind": "release",
+      "title": "R9inycord 2 v2.0.36 is out",
+      "text": "A big update with new plugins, plugin presets and settings search. R9inycord 2 updates itself, or download it again from the website.",
+      "points": [
+        "New plugins: Reaction Search, Search Everywhere, Last Online, Mute Beep, Hide Group DMs, Auto Watch Streams, Role Color Palette, Notice Dismisser and Mobile Push",
+        "Plugin Presets: save groups of plugins and switch between them in settings",
+        "Search for plugins, themes and R9inycord 2 settings from Discord's own settings search",
+        "Edit Users is now Edit Everything: edit bios, notes, channels, roles and server banners locally",
+        "Channel Tabs gets a bookmark bar, and Better Forwards can forward several messages at once",
+        "GIF Collections adds emoji and sticker collections, and Custom Sounds adds per-user ringtones",
+        "Many fixes across Message Logger, Translate Plus, Fake Nitro and more"
+      ],
+      "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.36"
+    },
+    {
+      "date": "2026-12-31",
+      "version": "r9inycord2",
+      "kind": "release",
       "title": "R9inycord 2 v2.0.35 is out",
       "text": "Fixes for plugins a Discord update broke, plus a cleaner support card. R9inycord 2 updates itself, or download it again from the website.",
       "points": [
