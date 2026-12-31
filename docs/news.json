@@ -5,6 +5,18 @@
       "date": "2026-12-31",
       "version": "r9inycord2",
       "kind": "release",
+      "title": "R9inycord 2 v2.0.37 is out",
+      "text": "A small fix for badges. R9inycord 2 updates itself.",
+      "points": [
+        "The R9inycord supporter badge no longer shows twice on profiles",
+        "Show Badges In Chat now shows R9inycord badges next to names"
+      ],
+      "link": "https://github.com/r9inly/r9inycord-2/releases/tag/v2.0.37"
+    },
+    {
+      "date": "2026-12-31",
+      "version": "r9inycord2",
+      "kind": "release",
       "title": "R9inycord 2 v2.0.36 is out",
       "text": "A big update with new plugins, plugin presets and settings search. R9inycord 2 updates itself, or download it again from the website.",
       "points": [
