@@ -5,6 +5,17 @@
    "date": "2027-01-02",
    "version": "phoenix",
    "kind": "plugins",
+   "title": "Phoenix: 1 more plugin works",
+   "text": "R9inycord 2 for Phoenix keeps growing: 180 plugins work fully now.",
+   "points": [
+    "themeLibrary now works"
+   ],
+   "link": "phoenix.html"
+  },
+  {
+   "date": "2027-01-02",
+   "version": "phoenix",
+   "kind": "plugins",
    "title": "Phoenix: 8 more plugins work",
    "text": "R9inycord 2 for Phoenix keeps growing: 179 plugins work fully now.",
    "points": [
@@ -1040,7 +1051,7 @@
    "talkInReverse": "works",
    "textReplace": "partial",
    "themeAttributes": "partial",
-   "themeLibrary": "partial",
+   "themeLibrary": "works",
    "tidalEmbeds": "partial",
    "timezones": "works",
    "title": "partial",
